@@ -16,6 +16,11 @@ namespace ah {
         _header.append(0x55);
     }
 
+    UARTDataWorker::~UARTDataWorker()
+    {
+        CloseConnection();
+    }
+
     void UARTDataWorker::OnStart()
     {
         _serialPort = QSharedPointer<QSerialPort>::create();
@@ -27,12 +32,23 @@ namespace ah {
         _serialPort->setStopBits(QSerialPort::OneStop);
         _serialPort->setFlowControl(QSerialPort::NoFlowControl);
 
-        if (!_serialPort->open(QIODevice::ReadOnly))
-        {
+        const bool isOpened = _serialPort->open(QIODevice::ReadOnly);
+        if (!isOpened) {
             qDebug() << _serialPort->errorString();
+            return;
         }
 
         connect(_serialPort.get(), &QSerialPort::readyRead, this, &UARTDataWorker::OnReadyRead);
+
+        emit ConnectionStateChanged(true);
+    }
+
+    void UARTDataWorker::CloseConnection()
+    {
+        if (_serialPort && _serialPort->isOpen()) {
+            _serialPort->close();
+            emit ConnectionStateChanged(false);
+        }
     }
 
     void UARTDataWorker::OnReadyRead()

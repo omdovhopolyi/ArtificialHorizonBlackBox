@@ -19,11 +19,16 @@ namespace ah {
         connect(worker, &UARTDataWorker::DataReceived, this, &UARTMode::DataReceived);
         connect(worker, &UARTDataWorker::DataReset, this, &UARTMode::DataReset);
 
+        connect(worker, &UARTDataWorker::ConnectionStateChanged, this, &BaseMode::ConnectionStateChanged);
+        connect(this, &UARTMode::CloseConnection, worker, &UARTDataWorker::CloseConnection);
+
         _thread->start();
     }
 
     void UARTMode::Stop()
     {
+        emit CloseConnection();
+
         if (_thread) {
             _thread->exit();
             _thread->wait();

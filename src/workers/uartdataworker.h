@@ -24,13 +24,16 @@ namespace ah {
         Q_OBJECT
     public:
         explicit UARTDataWorker(QString port, QObject *parent = nullptr);
+        ~UARTDataWorker();
 
     signals:
         void DataReceived(DataPoint point);
         void DataReset();
+        void ConnectionStateChanged(bool isOpen);
 
     public slots:
         void OnStart();
+        void CloseConnection();
 
     private slots:
         void OnReadyRead();

@@ -39,7 +39,7 @@ namespace ah {
 
         if (_mode) {
             _mode->Stop();
-            _mode.reset();
+            //_mode.reset();
         }
     }
 
@@ -58,6 +58,7 @@ namespace ah {
 
         connect(_mode.get(), &BaseMode::DataReceived, this, &MainController::DataReceived);
         connect(_mode.get(), &BaseMode::DataReset, this, &MainController::DataReset);
+        connect(_mode.get(), &BaseMode::ConnectionStateChanged, this, &MainController::ConnectionStateChanged);
 
         connect(_mode.get(), &BaseMode::DataReceived, saveWorker, &SaveWorker::OnDataReceived);
         connect(_saveThread.get(), &QThread::started, saveWorker, &SaveWorker::OnStart);

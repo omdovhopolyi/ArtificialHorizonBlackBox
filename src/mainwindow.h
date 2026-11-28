@@ -34,6 +34,7 @@ signals:
 public slots:
     void OnNewPoint(ah::DataPoint point);
     void OnDataReset();
+    void OnConnectionStateChanged(bool state);
 
 private:
     void InitSeries();
@@ -42,6 +43,7 @@ private:
 
     void UpdateChart(const ah::DataPoint& point);
     void UpdateGraphicsView(const ah::DataPoint& point);
+    void UpdateConnectionLabel(bool isConnected);
 
     void OnStartSessionClicked();
     void OnStopSessionClicked();

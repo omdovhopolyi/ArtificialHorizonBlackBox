@@ -20,6 +20,7 @@ MainWindow::MainWindow(const ah::AppConfig* config, QWidget *parent)
     InitSeries();
     InitGraphicsView();
     InitPortsCombobox();
+    UpdateConnectionLabel(false);
 
     connect(ui->StartSessonButton, &QPushButton::released, this, &MainWindow::OnStartSessionClicked);
     connect(ui->StopSessionButton, &QPushButton::released, this, &MainWindow::OnStopSessionClicked);
@@ -42,6 +43,11 @@ void MainWindow::OnNewPoint(ah::DataPoint point)
 void MainWindow::OnDataReset()
 {
     ClearChart();
+}
+
+void MainWindow::OnConnectionStateChanged(bool state)
+{
+    UpdateConnectionLabel(state);
 }
 
 void MainWindow::InitSeries()
@@ -136,6 +142,18 @@ void MainWindow::UpdateGraphicsView(const ah::DataPoint &point)
 
     _artificialHorizonPixmap->setPos({ 0.f, pitch });
     _artificialHorizonPixmap->setRotation(point.roll);
+}
+
+void MainWindow::UpdateConnectionLabel(bool isConnected)
+{
+    const QString labelText = (isConnected ? "Connected" : "Not connected");
+    const QColor lavelColor = (isConnected ? Qt::darkGreen : Qt::darkRed);
+
+    QPalette palette;
+    palette.setColor(QPalette::WindowText, lavelColor);
+
+    ui->ConnectionLabel->setPalette(palette);
+    ui->ConnectionLabel->setText(labelText);
 }
 
 void MainWindow::OnStartSessionClicked()
