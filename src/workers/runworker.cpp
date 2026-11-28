@@ -15,6 +15,7 @@ namespace ah {
     {
         OpenFile();
         LoadPage();
+        CalculateStartTimestamp();
         StartTimer();
     }
 
@@ -65,7 +66,9 @@ namespace ah {
 
             recordsCount++;
 
-            isPageLoaded = (stream.atEnd() || recordsCount >= _config->GetRunModePageSize());
+            const int currentPageRecordsCount = recordsCount % _config->GetRunModePageSize();
+
+            isPageLoaded = (stream.atEnd() || currentPageRecordsCount >= _config->GetRunModePageSize());
         }
 
         if (stream.atEnd()) {
@@ -73,10 +76,17 @@ namespace ah {
         }
     }
 
+    void RunWorker::CalculateStartTimestamp()
+    {
+        if (!_points.empty()) {
+            const auto& firstPoint = _points[0];
+            const int timeRangePage = static_cast<int>(firstPoint.timestamp * 1000 / _config->GetTimeRange());
+            _startTimestamp = std::chrono::system_clock::now() - std::chrono::milliseconds{ _config->GetTimeRange() * timeRangePage };
+        }
+    }
+
     void RunWorker::StartTimer()
     {
-        _startTimestamp = std::chrono::system_clock::now();
-
         _updateTimer = QSharedPointer<QTimer>::create();
         _updateTimer->start(_config->GetRunModeTimerDelay());
 

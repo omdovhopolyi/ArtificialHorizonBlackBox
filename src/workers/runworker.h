@@ -28,6 +28,7 @@ namespace ah {
     private:
         void OpenFile();
         void LoadPage();
+        void CalculateStartTimestamp();
         void StartTimer();
 
         float CalculateTimePassed() const;

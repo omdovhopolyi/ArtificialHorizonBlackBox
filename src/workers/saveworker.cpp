@@ -25,7 +25,9 @@ namespace ah {
 
     void SaveWorker::OnStop()
     {
+        _file.flush();
         _file.close();
+        deleteLater();
     }
 
     void SaveWorker::OnDataReceived(DataPoint point)

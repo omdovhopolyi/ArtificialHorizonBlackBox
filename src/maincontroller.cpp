@@ -63,7 +63,6 @@ namespace ah {
         connect(_mode.get(), &BaseMode::DataReceived, saveWorker, &SaveWorker::OnDataReceived);
         connect(_saveThread.get(), &QThread::started, saveWorker, &SaveWorker::OnStart);
         connect(_saveThread.get(), &QThread::finished, saveWorker, &SaveWorker::OnStop);
-        connect(_saveThread.get(), &QThread::finished, saveWorker, &QObject::deleteLater);
 
         _mode->Start();
         _saveThread->start();
