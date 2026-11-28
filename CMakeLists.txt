@@ -29,10 +29,10 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/workers/uartdataworker.h src/workers/uartdataworker.cpp
         src/workers/testdataworker.h src/workers/testdataworker.cpp
         resources.qrc
-        src/Modes/basemode.h src/Modes/basemode.cpp
-        src/Modes/uartmode.h src/Modes/uartmode.cpp
-        src/Modes/runmode.h src/Modes/runmode.cpp
-        src/Modes/testmode.h src/Modes/testmode.cpp
+        src/modes/basemode.h src/modes/basemode.cpp
+        src/modes/uartmode.h src/modes/uartmode.cpp
+        src/modes/runmode.h src/modes/runmode.cpp
+        src/modes/testmode.h src/modes/testmode.cpp
         src/workers/runworker.cpp src/workers/runworker.h
         src/workers/saveworker.cpp src/workers/saveworker.h
     )

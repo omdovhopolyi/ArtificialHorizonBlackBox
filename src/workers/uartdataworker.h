@@ -9,10 +9,16 @@
 struct TelemetryData {
     float pitch = 0.f;
     float roll = 0.f;
-    unsigned long timestamp = 0L;
+    uint32_t timestamp = 0L;
 };
 
 namespace ah {
+    enum class Command : uint8_t
+    {
+        Point = 0x01,
+        Reset = 0x02
+    };
+
     class UARTDataWorker : public QObject
     {
         Q_OBJECT
@@ -21,6 +27,7 @@ namespace ah {
 
     signals:
         void DataReceived(DataPoint point);
+        void DataReset();
 
     public slots:
         void OnStart();
@@ -29,8 +36,18 @@ namespace ah {
         void OnReadyRead();
 
     private:
+        bool CheckHeaderAndUpdateBuffer();
+        Command ReadCommand(size_t& index);
+        float ReadFloat(size_t& index);
+        uint32_t ReadUInt32(size_t& index);
+
+        void HandleResetCommand();
+        void HandlePointCommand(size_t& index);
+
+    private:
         QSharedPointer<QSerialPort> _serialPort;
         QString _portId;
+        QByteArray _header;
         QByteArray _buffer;
     };
 }
