@@ -18,6 +18,8 @@ int main(int argc, char *argv[])
     QObject::connect(&app, &QApplication::aboutToQuit, &mainController, &ah::MainController::BeforeAppClosed);
 
     QObject::connect(&mainController, &ah::MainController::DataReceived, &mainWindow, &MainWindow::OnNewPoint);
+    QObject::connect(&mainController, &ah::MainController::DataReset, &mainWindow, &MainWindow::OnDataReset);
+
     QObject::connect(&mainWindow, &MainWindow::StartSession, &mainController, &ah::MainController::StartSession);
     QObject::connect(&mainWindow, &MainWindow::StopSession, &mainController, &ah::MainController::StopSession);
     QObject::connect(&mainWindow, &MainWindow::RunSession, &mainController, &ah::MainController::RunSession);

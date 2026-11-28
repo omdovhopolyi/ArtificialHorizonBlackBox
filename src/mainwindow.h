@@ -33,6 +33,7 @@ signals:
 
 public slots:
     void OnNewPoint(ah::DataPoint point);
+    void OnDataReset();
 
 private:
     void InitSeries();

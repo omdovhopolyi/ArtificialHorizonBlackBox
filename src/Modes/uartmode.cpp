@@ -17,6 +17,7 @@ namespace ah {
         connect(_thread, &QThread::finished, worker, &QObject::deleteLater);
 
         connect(worker, &UARTDataWorker::DataReceived, this, &UARTMode::DataReceived);
+        connect(worker, &UARTDataWorker::DataReset, this, &UARTMode::DataReset);
 
         _thread->start();
     }

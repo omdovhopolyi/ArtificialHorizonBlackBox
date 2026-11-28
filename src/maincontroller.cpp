@@ -57,6 +57,7 @@ namespace ah {
         saveWorker->moveToThread(_saveThread.get());
 
         connect(_mode.get(), &BaseMode::DataReceived, this, &MainController::DataReceived);
+        connect(_mode.get(), &BaseMode::DataReset, this, &MainController::DataReset);
 
         connect(_mode.get(), &BaseMode::DataReceived, saveWorker, &SaveWorker::OnDataReceived);
         connect(_saveThread.get(), &QThread::started, saveWorker, &SaveWorker::OnStart);

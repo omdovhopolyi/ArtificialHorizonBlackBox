@@ -22,6 +22,7 @@ namespace ah {
 
     signals:
         void DataReceived(DataPoint dataPoint);
+        void DataReset();
 
     public slots:
         void BeforeAppClosed();

@@ -18,6 +18,7 @@ namespace ah {
 
     signals:
         void DataReceived(DataPoint point);
+        void DataReset();
     };
 }
 

@@ -39,6 +39,11 @@ void MainWindow::OnNewPoint(ah::DataPoint point)
     UpdateGraphicsView(point);
 }
 
+void MainWindow::OnDataReset()
+{
+    ClearChart();
+}
+
 void MainWindow::InitSeries()
 {
     _pitchSeries = new QLineSeries();
