@@ -130,7 +130,7 @@ namespace ah {
             //qDebug() << "[UARTDataWorker::HandlePointCommand]" << telemetryData.pitch << " " << telemetryData.roll << " " << telemetryData.timestamp;
 
             DataPoint point;
-            point.pitch = telemetryData.pitch;
+            point.pitch = -telemetryData.pitch;
             point.roll = telemetryData.roll;
             point.timestamp = telemetryData.timestamp / 1000.f;
 

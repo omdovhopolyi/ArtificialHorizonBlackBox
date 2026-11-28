@@ -112,7 +112,10 @@ void MainWindow::UpdateChart(const ah::DataPoint &point)
     const bool needMoveTimeRange = (_pitchSeries->count() > 0 && point.timestamp >= rangeMax);
 
     if (needMoveTimeRange) {
-        _axisX->setRange(rangeMax, rangeMax + _config->GetTimeRange());
+        const int rangePage = static_cast<int>(point.timestamp / _config->GetTimeRange());
+        const float newRangeMin = static_cast<float>(_config->GetTimeRange() * rangePage);
+        _axisX->setRange(newRangeMin, newRangeMin + _config->GetTimeRange());
+
         _pitchSeries->clear();
         _rollSeries->clear();
     }
