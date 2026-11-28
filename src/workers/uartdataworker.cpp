@@ -50,12 +50,10 @@ namespace ah {
 
         switch (command) {
         case Command::Reset: {
-            qDebug() << "Reset";
             HandleResetCommand();
             break;
         }
         case Command::Point: {
-            qDebug() << "Point";
             HandlePointCommand(index);
             break;
         }
