@@ -87,16 +87,17 @@ void MainWindow::InitSeries()
 
 void MainWindow::InitGraphicsView()
 {
-    auto* scene = new QGraphicsScene(this);
-
-    auto backgroundImage = _artificialHorizonPixmap = scene->addPixmap(
-        QPixmap(":/images/assets/" + _config->GetHorizonBackgroundStatic()));
-    backgroundImage->setTransformOriginPoint(backgroundImage->boundingRect().center());
+    auto scene = new QGraphicsScene(this);
 
     _artificialHorizonPixmap = scene->addPixmap(QPixmap(":/images/assets/" + _config->GetHorizonBackgroundDynamic()));
-    _artificialHorizonPixmap->setTransformOriginPoint(_artificialHorizonPixmap->boundingRect().center());
+    const auto center = _artificialHorizonPixmap->boundingRect().center();
+    _artificialHorizonPixmap->setTransformOriginPoint(center);
 
-    scene->addPixmap(QPixmap(":/images/assets/" + _config->GetHorizonTarget()));
+    auto targetPixmap = scene->addPixmap(QPixmap(":/images/assets/" + _config->GetHorizonTarget()));
+    const auto targetPixmapRect = targetPixmap->boundingRect();
+    targetPixmap->setPos(
+        center.x() - targetPixmapRect.width() / 2.f,
+        center.y() - targetPixmapRect.height() / 2.f);
 
     ui->ArtificialHorizonView->setScene(scene);
 }
