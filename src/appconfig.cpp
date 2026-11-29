@@ -33,10 +33,10 @@ namespace ah {
         return 25.f;
     }
 
-    QString AppConfig::GetHorizonBackgroundStatic() const
-    {
-        return "ah_back_20.png";
-    }
+    // QString AppConfig::GetHorizonBackgroundStatic() const
+    // {
+    //     return "ah_back_20_1000.png";
+    // }
 
     QString AppConfig::GetHorizonBackgroundDynamic() const
     {

@@ -1,8 +1,8 @@
 #include "maincontroller.h"
 #include "appconfig.h"
 //#include "Modes/testmode.h"
-#include "Modes/uartmode.h"
-#include "Modes/runmode.h"
+#include "modes/uartmode.h"
+#include "modes/runmode.h"
 #include "workers/saveworker.h"
 
 namespace ah {

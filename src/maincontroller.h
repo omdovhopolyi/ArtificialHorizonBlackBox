@@ -5,7 +5,7 @@
 #include <QSharedPointer>
 #include <QThread>
 
-#include "Modes/basemode.h"
+#include "modes/basemode.h"
 
 namespace ah {
     class AppConfig;
