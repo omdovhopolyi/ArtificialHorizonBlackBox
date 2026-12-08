@@ -1,80 +1,79 @@
 #include "appconfig.h"
+#include <QApplication>
+#include <QFile>
 
 namespace ah {
-    AppConfig::AppConfig() {}
+    AppConfig::AppConfig()
+        : _settings(":/config/assets/config.ini", QSettings::IniFormat)
+    {}
 
     int AppConfig::GetTimerDelay() const
     {
-        return 1000;
+        return _settings.value("TimerDelay").toInt();
     }
 
     int AppConfig::GetTimeRange() const
     {
-        return 10;
+        return _settings.value("TimeRange").toInt();
     }
 
     int AppConfig::GetValueMin() const
     {
-        return -90;
+        return _settings.value("ValueMin").toInt();
     }
 
     int AppConfig::GetValueMax() const
     {
-        return 90;
+        return _settings.value("ValueMax").toInt();
     }
 
     int AppConfig::PixelsPer10Degrees() const
     {
-        return 75;
+        return _settings.value("PixelsPer10Degrees").toInt();
     }
 
     float AppConfig::GetMaxPitch() const
     {
-        return 25.f;
+        return _settings.value("MaxPitch").toFloat();
     }
-
-    // QString AppConfig::GetHorizonBackgroundStatic() const
-    // {
-    //     return "ah_back_20_1000.png";
-    // }
 
     QString AppConfig::GetHorizonBackgroundDynamic() const
     {
-        return "ah_back_20.png";
+        return _settings.value("HorizonBackgroundDynamic").toString();
     }
 
     QString AppConfig::GetHorizonTarget() const
     {
-        return "ah_target.png";
+        return _settings.value("HorizonTarget").toString();
     }
 
     QString AppConfig::GetPitchSeriesName() const
     {
-        return "Pitch";
+        return _settings.value("PitchSeriesName").toString();
     }
 
     QString AppConfig::GetRollSeriesName() const
     {
-        return "Roll";
+        return _settings.value("RollSeriesName").toString();
     }
 
     QString AppConfig::GetTimeAxisName() const
     {
-        return "Time";
+        return _settings.value("TimeAxisName").toString();
     }
 
     QString AppConfig::GetValueAxisName() const
     {
-        return "Value";
+        return _settings.value("ValueAxisName").toString();
     }
 
     int AppConfig::GetRunModeTimerDelay() const
     {
-        return 33;
+        return _settings.value("RunModeTimeDelay").toInt();
     }
 
     int AppConfig::GetRunModePageSize() const
     {
-        return 100;
+        return _settings.value("RunModePageSize").toInt();
     }
 }

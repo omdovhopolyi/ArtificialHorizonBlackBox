@@ -4,4 +4,7 @@
         <file>assets/ah_back_20.png</file>
         <file>assets/ah_target.png</file>
     </qresource>
+    <qresource prefix="/config">
+    	<file>assets/config.ini</file>
+    </qresource>
 </RCC>
