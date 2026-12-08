@@ -18,7 +18,6 @@ namespace ah {
         int PixelsPer10Degrees() const;
         float GetMaxPitch() const;
 
-        //QString GetHorizonBackgroundStatic() const;
         QString GetHorizonBackgroundDynamic() const;
         QString GetHorizonTarget() const;
 

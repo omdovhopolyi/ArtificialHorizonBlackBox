@@ -24,7 +24,6 @@ namespace ah {
 
     void RunMode::InitThread()
     {
-        //_thread = QSharedPointer<QThread>::create();
         _thread = new QThread(this);
         auto worker = new RunWorker(_filename, _config);
         worker->moveToThread(_thread);

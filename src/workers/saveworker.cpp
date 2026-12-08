@@ -17,10 +17,6 @@ namespace ah {
             qDebug() << _file.errorString();
             return;
         }
-
-        // TODO save by timer
-        //_timer = QSharedPointer<QTimer>::create();
-        //_timer->start(100); // TODO config
     }
 
     void SaveWorker::OnStop()

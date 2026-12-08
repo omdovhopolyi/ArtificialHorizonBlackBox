@@ -1,6 +1,5 @@
 #include "maincontroller.h"
 #include "appconfig.h"
-//#include "Modes/testmode.h"
 #include "modes/uartmode.h"
 #include "modes/runmode.h"
 #include "workers/saveworker.h"
@@ -39,7 +38,6 @@ namespace ah {
 
         if (_mode) {
             _mode->Stop();
-            //_mode.reset();
         }
     }
 

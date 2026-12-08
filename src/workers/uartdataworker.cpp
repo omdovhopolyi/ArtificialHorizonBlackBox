@@ -60,7 +60,7 @@ namespace ah {
             return;
         }
 
-        size_t index = 2;
+        size_t index = 2; // Reading data after header
 
         const Command command = ReadCommand(index);
 
