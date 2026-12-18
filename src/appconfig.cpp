@@ -76,4 +76,9 @@ namespace ah {
     {
         return _settings.value("RunModePageSize").toInt();
     }
+
+    QString AppConfig::GetUARTWorkerType() const
+    {
+        return _settings.value("UARTWorkerType").toString();
+    }
 }

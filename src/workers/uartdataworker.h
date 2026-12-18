@@ -1,12 +1,10 @@
 #ifndef UARTDATAWORKER_H
 #define UARTDATAWORKER_H
 
-//#include <QObject>
 #include "basedataworker.h"
+#include "../dataparser.h"
 #include <QSerialPort>
 #include <QSharedPointer>
-//#include "../datapoint.h"
-#include "../commands.h"
 
 namespace ah {
     class UARTDataWorker final
@@ -24,22 +22,15 @@ namespace ah {
     private slots:
         void OnReadyRead();
 
-    private:
-        bool CheckHeaderAndUpdateBuffer();
-        Command ReadCommand(size_t& index);
-        float ReadFloat(size_t& index);
-        uint32_t ReadUInt32(size_t& index);
-
-        void HandleResetCommand();
-        void HandlePointCommand(size_t& index);
-
+        void InitDataParser();
+        void InitSerialPort();
         void CloseSerialPort();
 
     private:
         QSharedPointer<QSerialPort> _serialPort;
         QString _portId;
-        QByteArray _header;
-        QByteArray _buffer;
+
+        DataParser _dataParser;
     };
 }
 

@@ -5,11 +5,13 @@
 #include <QThread>
 
 namespace ah {
+    class BaseDataWorker;
+
     class UARTMode : public BaseMode
     {
         Q_OBJECT
     public:
-        explicit UARTMode(QString portId, QObject *parent = nullptr);
+        explicit UARTMode(QString workerType, QString portId, QObject *parent = nullptr);
 
         void Start() override;
         void Stop() override;
@@ -18,8 +20,12 @@ namespace ah {
         void CloseConnection();
 
     private:
+        static BaseDataWorker* CreateDataWorker(const QString type, const QString portId);
+
+    private:
         QThread* _thread = nullptr;
         QString _portId;
+        QString _workerType = "QSerialPort";
     };
 }
 

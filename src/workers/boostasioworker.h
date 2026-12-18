@@ -1,18 +1,15 @@
 #ifndef BOOSTASIOWORKER_H
 #define BOOSTASIOWORKER_H
 
-//#include <QObject>
 #include "basedataworker.h"
 #include <QSerialPort>
 #include <QSharedPointer>
-//#include "../datapoint.h"
-//#include "../commands.h"
 
 #include <asio.hpp>
 #include "../dataparser.h"
 
 namespace ah {
-    class BoostAsioWorker
+    class BoostAsioWorker final
         : public BaseDataWorker
     {
         Q_OBJECT
@@ -26,7 +23,6 @@ namespace ah {
 
     private:
         void AsyncReadSome();
-
         void CloseSerialPort();
 
     private:

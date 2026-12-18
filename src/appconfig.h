@@ -29,6 +29,9 @@ namespace ah {
 
         int GetRunModeTimerDelay() const;
         int GetRunModePageSize() const;
+
+        QString GetUARTWorkerType() const;
+
     private:
         QSettings _settings;
     };

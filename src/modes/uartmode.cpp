@@ -1,18 +1,19 @@
 #include "uartmode.h"
 #include "../workers/uartdataworker.h"
 #include "../workers/boostasioworker.h"
+#include <QDebug>
 
 namespace ah {
-    UARTMode::UARTMode(QString portId, QObject *parent)
+    UARTMode::UARTMode(QString workerType, QString portId, QObject *parent)
         : BaseMode{parent}
         , _portId(portId)
+        , _workerType(workerType)
     {}
 
     void UARTMode::Start()
     {
         _thread = new QThread(this);
-        //auto worker = new UARTDataWorker(_portId);
-        auto worker = new BoostAsioWorker(_portId);
+        auto worker = CreateDataWorker(_workerType, _portId);
         worker->moveToThread(_thread);
 
         connect(_thread, &QThread::started, worker, &BaseDataWorker::OnStart);
@@ -23,17 +24,6 @@ namespace ah {
 
         connect(worker, &BaseDataWorker::ConnectionStateChanged, this, &BaseMode::ConnectionStateChanged);
         connect(this, &UARTMode::CloseConnection, worker, &BaseDataWorker::CloseConnection);
-
-        // auto worker = new BoostAsioWorker(_portId);
-        // worker->moveToThread(_thread);
-        // connect(_thread, &QThread::started, worker, &BoostAsioWorker::OnStart);
-        // connect(_thread, &QThread::finished, worker, &QObject::deleteLater);
-
-        // connect(worker, &BoostAsioWorker::DataReceived, this, &UARTMode::DataReceived);
-        // connect(worker, &BoostAsioWorker::DataReset, this, &UARTMode::DataReset);
-
-        // connect(worker, &BoostAsioWorker::ConnectionStateChanged, this, &BaseMode::ConnectionStateChanged);
-        // connect(this, &UARTMode::CloseConnection, worker, &BoostAsioWorker::CloseConnection);
 
         _thread->start();
     }
@@ -46,5 +36,17 @@ namespace ah {
             _thread->exit();
             _thread->wait();
         }
+    }
+
+    BaseDataWorker* UARTMode::CreateDataWorker(const QString type, const QString portId)
+    {
+        if (type == "QSerialPort") {
+            return new UARTDataWorker(portId);
+        }
+        if (type == "Asio") {
+            return new BoostAsioWorker(portId);
+        }
+        qDebug() << "[UARTMode::CreateDataWorker] unknown uart worker type";
+        return nullptr;
     }
 }

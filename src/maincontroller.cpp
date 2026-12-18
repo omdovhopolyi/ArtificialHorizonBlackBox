@@ -48,7 +48,7 @@ namespace ah {
 
     void MainController::InitSessionMode(QString portId)
     {
-        _mode = QSharedPointer<UARTMode>::create(portId);
+        _mode = QSharedPointer<UARTMode>::create(_config->GetUARTWorkerType(), portId);
 
         _saveThread = QSharedPointer<QThread>::create();
         auto saveWorker = new SaveWorker();
