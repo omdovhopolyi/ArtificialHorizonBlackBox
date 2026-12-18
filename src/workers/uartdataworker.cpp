@@ -1,4 +1,5 @@
 #include "uartdataworker.h"
+#include "../telemetrydata.h"
 #include <QSerialPortInfo>
 #include <QByteArray>
 #include <QTextStream>
@@ -9,7 +10,7 @@ namespace ah {
     static constexpr int ResetCommandPacketSize = 3;
 
     UARTDataWorker::UARTDataWorker(QString port, QObject *parent)
-        : QObject{parent}
+        : BaseDataWorker{ port, parent }
         , _portId(port)
     {
         _header.append(0xAA);
@@ -18,7 +19,7 @@ namespace ah {
 
     UARTDataWorker::~UARTDataWorker()
     {
-        CloseConnection();
+        CloseSerialPort();
     }
 
     void UARTDataWorker::OnStart()
@@ -45,10 +46,7 @@ namespace ah {
 
     void UARTDataWorker::CloseConnection()
     {
-        if (_serialPort && _serialPort->isOpen()) {
-            _serialPort->close();
-            emit ConnectionStateChanged(false);
-        }
+        CloseSerialPort();
     }
 
     void UARTDataWorker::OnReadyRead()
@@ -74,6 +72,7 @@ namespace ah {
             break;
         }
         default: {
+            _buffer.clear();
             qDebug() << "[UARTDataWorker::OnReadyRead] Unknown command";
         }
         }
@@ -151,6 +150,14 @@ namespace ah {
             point.timestamp = telemetryData.timestamp / 1000.f;
 
             emit DataReceived(point);
+        }
+    }
+
+    void UARTDataWorker::CloseSerialPort()
+    {
+        if (_serialPort && _serialPort->isOpen()) {
+            _serialPort->close();
+            emit ConnectionStateChanged(false);
         }
     }
 }

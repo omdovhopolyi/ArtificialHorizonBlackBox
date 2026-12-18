@@ -1,39 +1,25 @@
 #ifndef UARTDATAWORKER_H
 #define UARTDATAWORKER_H
 
-#include <QObject>
+//#include <QObject>
+#include "basedataworker.h"
 #include <QSerialPort>
 #include <QSharedPointer>
-#include "../datapoint.h"
-
-struct TelemetryData {
-    float pitch = 0.f;
-    float roll = 0.f;
-    uint32_t timestamp = 0L;
-};
+//#include "../datapoint.h"
+#include "../commands.h"
 
 namespace ah {
-    enum class Command : uint8_t
-    {
-        Point = 0x01,
-        Reset = 0x02
-    };
-
-    class UARTDataWorker : public QObject
+    class UARTDataWorker final
+        : public BaseDataWorker
     {
         Q_OBJECT
     public:
         explicit UARTDataWorker(QString port, QObject *parent = nullptr);
         ~UARTDataWorker();
 
-    signals:
-        void DataReceived(DataPoint point);
-        void DataReset();
-        void ConnectionStateChanged(bool isOpen);
-
     public slots:
-        void OnStart();
-        void CloseConnection();
+        void OnStart() override;
+        void CloseConnection() override;
 
     private slots:
         void OnReadyRead();
@@ -46,6 +32,8 @@ namespace ah {
 
         void HandleResetCommand();
         void HandlePointCommand(size_t& index);
+
+        void CloseSerialPort();
 
     private:
         QSharedPointer<QSerialPort> _serialPort;
