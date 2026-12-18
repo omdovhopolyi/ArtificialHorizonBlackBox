@@ -35,6 +35,13 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/modes/testmode.h src/modes/testmode.cpp
         src/workers/runworker.cpp src/workers/runworker.h
         src/workers/saveworker.cpp src/workers/saveworker.h
+        src/workers/boostasioworker.h
+        src/workers/boostasioworker.cpp
+        src/telemetrydata.h
+        src/commands.h
+        src/dataparser.h
+        src/dataparser.cpp
+        src/workers/basedataworker.h
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET ArtificialHorizonBlackBox APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
@@ -53,6 +60,9 @@ else()
         )
     endif()
 endif()
+
+target_include_directories(ArtificialHorizonBlackBox PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/submodules/asio/asio/include)
 
 target_link_libraries(ArtificialHorizonBlackBox PRIVATE Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::Charts Qt${QT_VERSION_MAJOR}::SerialPort)
